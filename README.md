@@ -65,9 +65,9 @@ uint8_t target_uuid[] = { 0x8A, 0x3F, 0x21, 0xBC };
 
 Reemplaza los valores con los de tu UUID, separando cada par por una coma y añadiendo el prefijo 0x.
 
-Para el ejemplo a3f21bc, la línea quedaría así:
+Para el ejemplo a3f21bcd, la línea quedaría así:
 
-uint8_t target_uuid[] = { 0x8A, 0x3F, 0x21, 0xBC };
+uint8_t target_uuid[] = { 0xA3, 0xF2, 0x1B, 0xCD };
 
 (Si tu UUID empieza por e123, la línea sería { 0xE1, 0x23, ... }).
 
