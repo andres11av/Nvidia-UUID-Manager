@@ -31,13 +31,46 @@ Windows Driver Kit (WDK) instalado (compatible con tu versión de Visual Studio)
 
 Una GPU NVIDIA (Probado exhaustivamente en la arquitectura Blackwell con los drivers v621.40, pero el escaneo dinámico debería funcionar en arquitecturas Ada y Ampere).
 
-Compilación
+Compilación:
 
 Configura el proyecto en modo Release y plataforma x64.
 
 En las propiedades del proyecto, ve a Vinculador -> Entrada -> Dependencias adicionales y asegúrate de que aux_klib.lib; esté presente.
 
 Compila el proyecto. Se generará el archivo .sys
+
+
+## ⚙️ Configuración para tu GPU (IMPORTANTE)
+
+Este driver está diseñado para buscar y modificar el UUID en la estructura de memoria de la GPU. Dado que cada tarjeta gráfica tiene un UUID único de fábrica, **debes configurar el código con tu propio UUID antes de compilar**.
+
+Sigue estos pasos:
+
+### 1. Obtén tu UUID original
+Abre el Símbolo del Sistema (CMD) y ejecuta:
+```cmd
+nvidia-smi -q | findstr "UUID"
+
+Verás algo como esto:
+GPU UUID : GPU-8a3f21bc-9d4e-4f6a-b7c2-1e5d8f9a0b3c
+
+2. Extrae los primeros 4 bytes
+Toma los primeros 4 pares de caracteres hexadecimales después del guion GPU-.
+En el ejemplo anterior: GPU-8a3f21bc.
+
+3. Modifica el código fuente
+Abre el archivo NvHelper.h y busca la siguiente línea:
+
+uint8_t target_uuid[] = { 0x8A, 0x3F, 0x21, 0xBC };
+
+Reemplaza los valores con los de tu UUID, separando cada par por una coma y añadiendo el prefijo 0x.
+
+Para el ejemplo a3f21bc, la línea quedaría así:
+
+uint8_t target_uuid[] = { 0x8A, 0x3F, 0x21, 0xBC };
+
+(Si tu UUID empieza por e123, la línea sería { 0xE1, 0x23, ... }).
+
 
 🚀 Despliegue y Uso
 Debido a que Windows bloquea la carga de drivers sin firma de forma predeterminada, este proyecto está diseñado para usarse junto con herramientas de bypass de firmas (DSE Bypass) para entornos de prueba, por ejemplo (https://github.com/wesmar/BootBypass)
