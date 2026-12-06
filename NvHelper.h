@@ -37,7 +37,7 @@ namespace NvDrv {
 
 			if (!ProbedGPU) continue;
 			
-			uint8_t target_uuid[] = { 0xC0, 0x78, 0x64, 0xDD }; 
+			uint8_t target_uuid[] = { 0x8A, 0x3F, 0x21, 0xBC }; 
 			
             // AMPLIADO A 0x40000 (256KB) POR SI EL UUID ESTA MAS LEJOS
 			for (int offset = 0; offset < 0x40000; offset++) {
