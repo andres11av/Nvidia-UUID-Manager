@@ -29,7 +29,7 @@ Visual Studio 2019 / 2022 con la carga de trabajo "Desarrollo para el escritorio
 
 Windows Driver Kit (WDK) instalado (compatible con tu versión de Visual Studio).
 
-Una GPU NVIDIA (Probado exhaustivamente en la arquitectura Blackwell con los drivers v621.40, pero el escaneo dinámico debería funcionar en arquitecturas Ada y Ampere).
+Una GPU NVIDIA (Probado en la arquitectura Blackwell con los drivers v621.40.
 
 Compilación:
 
